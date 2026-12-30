@@ -1,0 +1,25 @@
+# Local archives, checkpoints and browser profiles
+*.json
+!extension/manifest.json
+*.zip
+*.jsonl
+*.log
+*.txt
+*.html
+!extension/transfer.html
+*.md
+!README.md
+!README.zh-CN.md
+!extension/vendor/JSZip-LICENSE.md
+.env*
+*.pem
+*.key
+chats/
+backup*/
+archives/
+profile/
+.obsidian/
+.vscode/
+node_modules/
+.DS_Store
+Thumbs.db

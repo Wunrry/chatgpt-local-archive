@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>本地会话档案库</title>
+<style>
+body{max-width:840px;margin:5vh auto;padding:0 20px;background:#f4f6f5;color:#19352e;font:16px/1.65 system-ui}section{background:white;border:1px solid #dae4df;padding:20px;margin:16px 0;border-radius:16px}h2{margin:0;font-size:20px}button,input::file-selector-button{background:#12654f;color:white;padding:10px 16px;border:0;border-radius:8px;cursor:pointer;margin:4px}button:disabled{opacity:.5}textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #bacfc7;border-radius:8px}label{display:block;white-space:pre-wrap;overflow-wrap:anywhere}#items{max-height:45vh;overflow:auto}#status{white-space:pre-wrap;color:#924514;max-height:8em;overflow:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:35vh;overflow:auto}summary{cursor:pointer}small{display:block;color:#516962}
+</style>
+<h1>本地会话档案库</h1>只归档允许本地保存的资料。扫描会打开 ChatGPT 页面，档案在本地整理，不上传到其他服务。
+<section id="batch" hidden><h2>自动归档</h2>
+<p><button id="choose-folder">选择或恢复进度文件夹</button><small id="disk-status">未启用持久化。建议选择独立的非同步目录。重新打开时选同一文件夹，恢复 chatgpt-progress.json。</small></p>
+<small>进度文件含勾选任务的链接、正文和失败记录，未加密。开始扫描及每项结束时写入。下方手动导入的文件和记忆请另行打包。</small>
+<p><button id="refresh-tabs">刷新列表</button> <select id="source-tab" aria-label="侧栏来源" style="max-width:45%"></select> <button id="sidebar">读取该页侧栏</button></p>
+<details><summary>或粘贴会话链接（每行一条）</summary><textarea id="links" rows="4" placeholder="https://chatgpt.com/c/…"></textarea><button id="add-links">添加链接</button></details>
+<p>仅收集已加载的侧栏链接和本窗口已打开的会话，可能跨工作区。列表累积去重，核对后再勾选。逐条打开，自动关闭工具新开的会话页。请保持管理页打开，不要切换或操作扫描页。</p>
+<strong id="totals"></strong> · <span id="picked"></span><div id="tab-list" style="max-height:35vh;overflow:auto"></div>
+<button id="select-tabs">全选 / 取消待处理项</button><button id="run-tabs">扫描勾选项</button><button id="retry-tabs">重试失败项（跳过超时）</button><button id="pause-tabs" disabled>完成当前项后暂停</button>
+<div id="batch-status" role="status"></div><button id="export-all">导出全部 ZIP（含下方导入项）</button><small>单项失败继续；连续 3 次失败、跳转异常或写入失败时暂停。全选和批量重试均跳过超时项，导出全部时 ZIP 会附上超时会话标题。单独重试可只勾选对应项再扫描。</small></section>
+<section><h2>1 · 添加资料</h2><p>可多选 conversations*.json、扩展保存的会话或记忆 JSON，也可重新载入上次的 archive.json。只收录当前分支的用户和助手文字，不含附件。同标题、同文字的重复导入项会合并。</p>
+<input id="files" type="file" multiple accept=".json"><details><summary>手动添加记忆</summary><textarea id="paste" rows="4" placeholder="每行一条"></textarea><button id="add">添加记忆</button></details><div id="status" role="status"></div></section>
+<section><h2>2 · 选择归档内容</h2><p>展开会话核对首尾。页面保存的会话可能缺少尚未加载的消息。</p><button id="all">全选</button><button id="none">清空选择</button> <span id="count">尚未选择</span><div id="items"></div><p><button id="archive">下载档案库 ZIP</button></p><small>压缩包未加密，请保存在受保护且未自动同步的位置。建议另存原始 JSON。</small><details><summary>单独下载整理后的数据</summary><button id="save">会话 JSON</button><button id="save-memory">记忆 TXT</button></details></section>
+<section><h2>3 · 解压后阅读</h2><p>Obsidian：将解压目录作为独立仓库打开，从 index.md 开始。VS Code：打开同一目录，用 Ctrl + Shift + F 全文搜索。</p>Chrome：双击 index.html 搜索和展开阅读。网页和 archive.json 是生成时的快照，不会随 Markdown 编辑而更新。</section>
+<script src="vendor/jszip.min.js"></script><script src="archive.js"></script><script src="scan-chat.js"></script><script src="progress.js"></script><script src="batch.js"></script><script src="transfer.js"></script></html>

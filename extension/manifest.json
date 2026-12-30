@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Local Archive",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "description": "Save selected ChatGPT conversations as Markdown, searchable offline HTML and JSON. Resume scans from a local folder.",
+  "permissions": ["scripting"],
+  "host_permissions": ["https://chatgpt.com/*"],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": { "default_title": "ChatGPT Local Archive" },
+  "background": { "service_worker": "launcher.js" }
+}
